@@ -1,0 +1,162 @@
+/* CONTENEDOR GENERAL */
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0f1a, #161b22);
+  color: #fff;
+  padding: 40px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* TÍTULO Y SUBTÍTULO */
+.dashboard-title {
+  font-size: 2.5rem;
+  color: #2dd4bf;
+  margin-bottom: 10px;
+  animation: fadeInDown 0.6s ease;
+}
+
+.dashboard-subtitle {
+  color: #94a3b8;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+/* GRID DE DEPORTES */
+.deportes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* TARJETA DE DEPORTE */
+.deporte-card {
+  background: #23272f;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  transform: translateY(0);
+  text-align: center;
+}
+
+.deporte-card:hover {
+  background: linear-gradient(135deg, #2dd4bf, #2563eb);
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.4);
+}
+
+.deporte-card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.deporte-card:hover img {
+  transform: scale(1.1);
+}
+
+.deporte-card h3 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.deporte-card p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* BUSCADOR */
+.busqueda-input {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto 30px auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  background: #23272f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(45, 212, 191, 0.08);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.busqueda-input:focus {
+  box-shadow: 0 0 0 2px #2dd4bf;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* CATEGORÍAS DE DEPORTES */
+.categoria-seccion {
+  margin-bottom: 70px;
+  padding: 30px;
+  background: rgba(35, 39, 47, 0.5);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+  animation: fadeInUp 0.6s ease;
+}
+
+.categoria-seccion:hover {
+  transform: translateY(-5px);
+  background: rgba(45, 212, 191, 0.1);
+  box-shadow: 0 6px 25px rgba(45, 212, 191, 0.25);
+}
+
+/* Título de categoría */
+.categoria-titulo {
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-align: left;
+  margin-bottom: 25px;
+  border-left: 5px solid #2dd4bf;
+  padding-left: 15px;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* Línea decorativa animada */
+.categoria-titulo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #2dd4bf, #2563eb);
+  transition: width 0.4s ease;
+}
+
+.categoria-seccion:hover .categoria-titulo::after {
+  width: 40%;
+}
+
+/* ANIMACIÓN DE ENTRADA SUAVE */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

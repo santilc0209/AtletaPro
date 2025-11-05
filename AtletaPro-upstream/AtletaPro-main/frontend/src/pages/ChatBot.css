@@ -1,0 +1,177 @@
+/* Cabecera del chat */
+.chatbot-header {
+  background: linear-gradient(90deg, #570505 0%, #38bdf8 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1em;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+  min-height: 44px;
+}
+
+.chatbot-header .chatbot-close {
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+  color: #fff;
+}
+.chatbot-header .chatbot-close:hover {
+  color: #c51c1c;
+  transform: scale(1.2);
+}
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🔘 Botón de abrir/cerrar */
+.chatbot-toggle {
+  background: linear-gradient(90deg, #7a1eff, #ff3c1f);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(255, 60, 31, 0.7), 0 0 25px rgba(122, 30, 255, 0.4);
+  transition: all 0.3s ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 60, 31, 0.9), 0 0 40px rgba(122, 30, 255, 0.6);
+}
+
+/* 🪟 Ventana del chatbot */
+.chatbot-window {
+  width: 340px;
+  height: 500px;
+  background: radial-gradient(circle at top left, #0f0f1b, #06060a);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 60, 31, 0.3), inset 0 0 20px rgba(122, 30, 255, 0.15);
+  backdrop-filter: blur(6px);
+  animation: glowAppear 0.5s ease-in-out;
+}
+
+/* 💬 Zona de mensajes */
+.chatbot-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #781e95 #111;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background: #781e95;
+  border-radius: 3px;
+}
+
+/* 🗨️ Mensajes */
+.message {
+  padding: 10px 14px;
+  border-radius: 20px;
+  max-width: 80%;
+  line-height: 1.4;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.message.user {
+  background: linear-gradient(90deg, #7a1eff, #ff3c1f);
+  color: white;
+  align-self: flex-end;
+  box-shadow: 0 0 12px rgba(255, 60, 31, 0.5);
+}
+
+.message.bot {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  align-self: flex-start;
+  box-shadow: inset 0 0 12px rgba(122, 30, 255, 0.3);
+  backdrop-filter: blur(3px);
+}
+
+/* ⚡ Botones de respuesta rápida */
+.chatbot-quick-replies {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px;
+  background: rgba(20, 20, 30, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chatbot-quick-replies button {
+  background: linear-gradient(90deg, #781e95, #ff3c1f);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.85rem;
+}
+
+.chatbot-quick-replies button:hover {
+  background: linear-gradient(90deg, #ff3c1f, #781e95);
+  transform: scale(1.05);
+}
+
+/* ⌨️ Input de texto */
+.chatbot-input {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(10, 10, 20, 0.9);
+}
+
+.chatbot-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 0.95rem;
+}
+
+.chatbot-input button {
+  background: linear-gradient(90deg, #7a1eff, #ff3c1f);
+  color: white;
+  border: none;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+}
+
+.chatbot-input button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 60, 31, 0.7);
+}
+
+/* 🌟 Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowAppear {
+  from { opacity: 0; transform: scale(0.9); box-shadow: none; }
+  to { opacity: 1; transform: scale(1); box-shadow: 0 0 20px rgba(122, 30, 255, 0.4); }
+}
